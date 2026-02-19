@@ -3,8 +3,24 @@ Name: cryptolake
 Version: 0.1.0
 Summary: Real-time crypto analytics lakehouse
 Requires-Python: >=3.11
+License-File: LICENSE
+Requires-Dist: fastapi<0.111,>=0.110
+Requires-Dist: pydantic<3,>=2.5
+Requires-Dist: pydantic-settings<3,>=2.1
 Provides-Extra: dev
 Requires-Dist: pytest>=8.0; extra == "dev"
 Requires-Dist: pytest-cov>=4.1; extra == "dev"
 Requires-Dist: ruff>=0.3.0; extra == "dev"
 Requires-Dist: mypy>=1.8; extra == "dev"
+Provides-Extra: serving
+Requires-Dist: uvicorn<0.28,>=0.27; extra == "serving"
+Requires-Dist: pyhive[hive]>=0.7; extra == "serving"
+Requires-Dist: thrift>=0.16; extra == "serving"
+Requires-Dist: pure-sasl>=0.6.2; extra == "serving"
+Requires-Dist: requests>=2.32; extra == "serving"
+Requires-Dist: pandas>=2.2; extra == "serving"
+Requires-Dist: plotly>=5.0; extra == "serving"
+Requires-Dist: streamlit>=1.35; extra == "serving"
+Provides-Extra: quality
+Requires-Dist: pyspark>=3.5; extra == "quality"
+Dynamic: license-file
